@@ -1,0 +1,90 @@
+{% extends '@Login/loginLayout.twig' %}
+
+{% set colClassOverride = 'col s12' %}
+
+{% block loginContent %}
+    <div class="contentForm publicHomepageContent">
+        {% embed 'contentBlock.twig' with {'title': 'PublicHomepage_WelcomeTitle'|translate} %}
+            {% block content %}
+                {% if customContent %}
+                    <div class="publicHomepageCustomText">{{ customContent|e('html')|nl2br }}</div>
+                {% endif %}
+
+                <p>{{ 'PublicHomepage_Intro'|translate }}</p>
+
+                <h3>{{ 'PublicHomepage_TrackedSitesTitle'|translate }}</h3>
+                {% if sites is empty %}
+                    <p>{{ 'PublicHomepage_NoVisibleSites'|translate }}</p>
+                {% else %}
+                    <ul class="browser-default">
+                        {% for site in sites %}
+                            <li>
+                                {{ site.name }}
+                                {% if site.main_url %}
+                                    <span>- <a href="{{ site.main_url|e('html_attr') }}" rel="noreferrer noopener" target="_blank">{{ site.main_url }}</a></span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <h3>{{ 'PublicHomepage_PrivacyTitle'|translate }}</h3>
+                <ul class="browser-default">
+                    <li>
+                        {{ 'PublicHomepage_IpMasking'|translate }}
+                        {% if isIpAnonymizationEnabled %}
+                            {{ 'General_Yes'|translate }} ({{ ipMaskLength }})
+                        {% else %}
+                            {{ 'General_No'|translate }}
+                        {% endif %}
+                    </li>
+                    <li>
+                        {{ 'PublicHomepage_DoNotTrack'|translate }}
+                        {% if isDoNotTrackEnabled %}
+                            {{ 'General_Yes'|translate }}
+                        {% else %}
+                            {{ 'General_No'|translate }}
+                        {% endif %}
+                    </li>
+                    <li>{{ 'PublicHomepage_GeolocationProvider'|translate }} {{ locationProviderId }}</li>
+                </ul>
+
+                <p>
+                    <a class="btn" href="{{ loginUrl|e('html_attr') }}">{{ 'PublicHomepage_LoginButton'|translate }}</a>
+                    <a class="btn-flat" href="{{ optOutUrl|e('html_attr') }}">{{ 'PublicHomepage_OptOutButton'|translate }}</a>
+                </p>
+
+                <p><small>{{ 'PublicHomepage_CustomizationHint'|translate }}</small></p>
+            {% endblock %}
+        {% endembed %}
+    </div>
+
+    <style>
+        #loginPage .loginSection {
+            max-width: 980px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #loginPage .loginSection > .col {
+            float: none;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            left: auto !important;
+            right: auto !important;
+        }
+
+        #loginPage .publicHomepageContent {
+            max-width: 900px;
+            margin: 2rem auto 0 auto;
+        }
+
+        #loginPage .publicHomepageCustomText {
+            margin-bottom: 1.2rem;
+            padding: .9rem 1rem;
+            border-left: 4px solid #3f51b5;
+            background: #f7f9ff;
+            line-height: 1.5;
+        }
+    </style>
+{% endblock %}

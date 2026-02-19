@@ -1,0 +1,31 @@
+{% extends 'admin.twig' %}
+
+{% set title %}{{ 'PublicHomepage_MenuSettings'|translate }}{% endset %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-content">
+            <span class="card-title">{{ 'PublicHomepage_EditorTitle'|translate }}</span>
+            <p>{{ 'PublicHomepage_EditorHelp'|translate }}</p>
+
+            {% if isSaved %}
+                <div class="alert alert-success">{{ 'General_Done'|translate }}</div>
+            {% endif %}
+
+            <form method="post">
+                <input type="hidden" name="nonce" value="{{ nonce|e('html_attr') }}" />
+                <div class="input-field">
+                    <textarea
+                        id="publicHomepageCustomContent"
+                        name="customContent"
+                        class="materialize-textarea"
+                        rows="10"
+                    >{{ customContent|e('html') }}</textarea>
+                    <label for="publicHomepageCustomContent" class="active">{{ 'PublicHomepage_CustomContentLabel'|translate }}</label>
+                </div>
+                <p>{{ 'PublicHomepage_EditorHelpLineBreaks'|translate }}</p>
+                <button type="submit" class="btn">{{ 'General_Save'|translate }}</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

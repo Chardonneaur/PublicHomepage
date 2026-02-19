@@ -1,0 +1,21 @@
+{
+    "PublicHomepage": {
+        "PublicPageTitle": "Public information",
+        "MenuSettings": "Public homepage",
+        "WelcomeTitle": "Welcome",
+        "Intro": "This Matomo instance provides privacy-respecting analytics for one or more websites.",
+        "TrackedSitesTitle": "Tracked websites",
+        "NoVisibleSites": "No tracked websites are publicly listed for the anonymous user.",
+        "PrivacyTitle": "Privacy summary",
+        "IpMasking": "IP anonymization enabled (masked bytes):",
+        "DoNotTrack": "Browser Do Not Track respected:",
+        "GeolocationProvider": "Visitor geolocation provider:",
+        "LoginButton": "Log in",
+        "OptOutButton": "Open tracking opt-out",
+        "CustomizationHint": "Super users can customize this page from Administration > System > Public homepage.",
+        "EditorTitle": "Customize public homepage content",
+        "EditorHelp": "Add optional public text shown at the top of the homepage for anonymous visitors.",
+        "CustomContentLabel": "Custom public content",
+        "EditorHelpLineBreaks": "Line breaks are preserved and HTML is escaped for safety."
+    }
+}
